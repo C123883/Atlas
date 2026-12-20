@@ -1,42 +1,199 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
 <meta name="theme-color" content="#080f1d">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
-
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
 <title>ATLAS AI</title>
-
 <style>
-
 *{box-sizing:border-box}
-
 body{margin:0;background:#080f1d;color:#e7f1ff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-
-header{padding:24px 20px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #23344b}
-
-.brand{font-size:23px;letter-spacing:7px;font-weight:700}
-
+header{padding:22px 20px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #23344b}
+.brand{font-size:23px;letter-spacing:7px;font-weight:800}
 .status{font-size:11px;color:#67d9ae}
-
-main{padding:22px 18px 110px;max-width:600px;margin:auto}
-
+main{padding:22px 18px 110px;max-width:650px;margin:auto}
 h1{font-size:29px;margin:10px 0}
-
+h2{font-size:19px}
 .sub{color:#8ba5c4;font-size:14px}
-
-.core{margin:28px auto;text-align:center}
-
-.orb{width:135px;height:135px;border-radius:50%;margin:auto;display:grid;place-items:center;background:radial-gradient(circle,#377db8,#153453 60%,#091525);border:2px solid #579ed9;box-shadow:0 0 35px #245d91}
-
+.panel{background:#101e30;border:1px solid #263c56;border-radius:17px;padding:18px;margin:16px 0}
+.orb{width:125px;height:125px;border-radius:50%;margin:25px auto;display:grid;place-items:center;background:radial-gradient(circle,#377db8,#153453 60%,#091525);border:2px solid #579ed9;box-shadow:0 0 35px #245d91}
 .orb span{font-size:48px;color:#d5efff}
-  
+button{background:#173b5d;color:#e7f1ff;border:1px solid #477ba7;padding:12px 16px;border-radius:11px;font-size:14px}
+button:active{opacity:.7}
+input,textarea{width:100%;background:#091525;color:white;border:1px solid #34516e;border-radius:10px;padding:13px;font:inherit;margin:7px 0}
+textarea{min-height:100px;resize:vertical}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0c1929;border-top:1px solid #263c56;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;border:0;padding:9px 7px;color:#9bb3cd;font-size:12px}
+nav button.active{color:#70c6ff}
+.page{display:none}
+.page.active{display:block}
+.message{padding:12px;border-radius:12px;margin:10px 0;background:#172b40;line-height:1.5;overflow-wrap:anywhere}
+.user{background:#174267}
+.small{font-size:12px;color:#8ba5c4}
+.row{display:flex;gap:8px;align-items:center}
+.row input{flex:1;min-width:0}
+#chatlog{min-height:130px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">ATLAS</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <p class="small">PERSONAL INTELLIGENCE SYSTEM</p>
+ <h1>Good to see you.</h1>
+ <p class="sub">Your personal assistant is ready.</p>
+ <div class="orb"><span>✦</span></div>
+ <div class="panel">
+  <p class="small">ATLAS STATUS</p>
+  <h2>All systems ready</h2>
+  <p class="sub">Local prototype running on this device.</p>
+ </div>
+ <div class="panel">
+  <h2>Welcome to ATLAS</h2>
+  <p class="sub">Your assistant dashboard is now installed and ready to explore.</p>
+  <button onclick="showPage('assistant')">Talk to ATLAS →</button>
+ </div>
+</section>
+
+<section id="assistant" class="page">
+ <p class="small">PERSONAL ASSISTANT</p>
+ <h1>Assistant</h1>
+ <p class="sub">Your conversation stays in this browser.</p>
+ <div class="panel">
+  <div id="chatlog" aria-live="polite">
+   <div class="message">Good evening. I am ATLAS. How may I assist you?</div>
+  </div>
+  <form id="chatform" class="row">
+   <input id="chatinput" placeholder="Message ATLAS..." autocomplete="off">
+   <button type="submit">Send</button>
+  </form>
+  <button onclick="speakLast()">🔊 Read last reply</button>
+ </div>
+</section>
+
+<section id="memory" class="page">
+ <p class="small">PERSONAL DATA</p>
+ <h1>Memory</h1>
+ <p class="sub">Save notes locally in this browser on your iPhone.</p>
+ <div class="panel">
+  <h2>Personal notes</h2>
+  <textarea id="note" placeholder="Write a note for ATLAS..."></textarea>
+  <button onclick="saveNote()">Save note</button>
+  <p id="saved" class="small"></p>
+  <p class="small">Your notes are stored in this browser, not on an ATLAS server. They are not encrypted in this prototype.</p>
+ </div>
+</section>
+
+<section id="settings" class="page">
+ <p class="small">CONFIGURATION</p>
+ <h1>Settings</h1>
+ <div class="panel">
+  <h2>About ATLAS</h2>
+  <p class="sub">Autonomous Tactical Logic & Assistance System</p>
+  <p class="sub">Version 1.0 — Local prototype</p>
+ </div>
+ <div class="panel">
+  <h2>Privacy</h2>
+  <p class="sub">This version does not connect to an AI service. Notes and chat are stored locally by your browser.</p>
+  <button onclick="clearChat()">Clear conversation</button>
+  <button onclick="deleteNote()">Delete saved note</button>
+ </div>
+</section>
+</main>
+
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button>
+ <button data-page="assistant" onclick="showPage('assistant')">✦<br>Assistant</button>
+ <button data-page="memory" onclick="showPage('memory')">▤<br>Memory</button>
+ <button data-page="settings" onclick="showPage('settings')">⚙<br>Settings</button>
+</nav>
+
+<script>
+let lastReply="Good evening. I am ATLAS. How may I assist you?";
+
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelector('[data-page="'+id+'"]').classList.add('active');
+}
+
+function replyTo(message){
+ const m=message.toLowerCase();
+ if(m.includes('hello')||m.includes('hi')||m.includes('hey'))
+  return "Hello. I am here and ready to help. What would you like to do?";
+ if(m.includes('time'))
+  return "I cannot access a live clock in this prototype. Please check your iPhone clock.";
+ if(m.includes('your name'))
+  return "I am ATLAS, your personal assistant.";
+ if(m.includes('help'))
+  return "I can chat, save personal notes and read replies aloud. More advanced AI features will come later.";
+ return "Understood. I am currently running in local demo mode, so I cannot answer that with full AI intelligence yet. We can expand my capabilities in a future version.";
+}
+
+document.getElementById('chatform').addEventListener('submit',function(e){
+ e.preventDefault();
+ const input=document.getElementById('chatinput');
+ const message=input.value.trim();
+ if(!message)return;
+ addMessage(message,'user');
+ lastReply=replyTo(message);
+ addMessage(lastReply,'atlas');
+ input.value='';
+});
+
+function addMessage(text,type){
+ const div=document.createElement('div');
+ div.className='message '+(type==='user'?'user':'');
+ div.textContent=(type==='user'?'You: ':'ATLAS: ')+text;
+ document.getElementById('chatlog').appendChild(div);
+ div.scrollIntoView({block:'nearest'});
+}
+
+function speakLast(){
+ if(!('speechSynthesis' in window)){
+  alert('Speech read-out is not supported by this browser.');
+  return;
+ }
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(lastReply);
+ utterance.rate=0.95;
+ speechSynthesis.speak(utterance);
+}
+
+function saveNote(){
+ const value=document.getElementById('note').value;
+ try{
+  localStorage.setItem('atlasNote',value);
+  document.getElementById('saved').textContent='Note saved on this device.';
+ }catch(e){
+  document.getElementById('saved').textContent='Could not save note in this browser.';
+ }
+}
+
+function deleteNote(){
+ localStorage.removeItem('atlasNote');
+ document.getElementById('note').value='';
+ document.getElementById('saved').textContent='Saved note deleted.';
+}
+
+function clearChat(){
+ document.getElementById('chatlog').innerHTML='';
+ lastReply='Conversation cleared.';
+ addMessage('Conversation cleared. How may I help?','atlas');
+}
+
+try{
+ document.getElementById('note').value=localStorage.getItem('atlasNote')||'';
+}catch(e){}
+</script>
+</body>
+</html>
+
