@@ -662,7 +662,7 @@ document.getElementById("chatForm").addEventListener("submit", async function(ev
     if (!data.reply) {
       throw new Error("ATLAS received an empty response.");
     }
-
+addChatMessage("atlas", "Connection error: " + error.message);
     addChatMessage("atlas", data.reply);
     atlasChatHistory.push({ role: "assistant", content: data.reply });
     atlasChatHistory = atlasChatHistory.slice(-10);
@@ -670,7 +670,7 @@ document.getElementById("chatForm").addEventListener("submit", async function(ev
     setChatStatus("● ATLAS ONLINE");
 
   } catch (error) {
-    addChatMessage("atlas", "I'm sorry, I couldn't connect just now. Please try again.");
+    
     setChatStatus("○ CONNECTION ERROR");
     console.error("ATLAS:", error);
 
