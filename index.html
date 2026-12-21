@@ -136,6 +136,82 @@ footer{text-align:center;color:#526a82;font-size:8px;letter-spacing:3px;padding:
  main{padding:20px 14px 105px}
  .panel{padding:17px}
 }
+
+/* ATLAS ASSISTANT */
+.chat-panel {
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.chat-status {
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.chat-messages {
+  min-height: 210px;
+  max-height: 48vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 0;
+}
+.chat-message {
+  max-width: 88%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-message.atlas {
+  align-self: flex-start;
+  background: rgba(30, 105, 145, .2);
+}
+.chat-message.user {
+  align-self: flex-end;
+  background: rgba(100, 75, 160, .2);
+  border-color: rgba(161,138,255,.3);
+}
+.chat-label {
+  display: block;
+  color: var(--cyan);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+.chat-compose {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.chat-compose textarea {
+  min-height: 48px;
+  max-height: 120px;
+  resize: vertical;
+}
+.chat-compose button {
+  min-width: 70px;
+}
+#atlasTurnstile {
+  min-height: 65px;
+  overflow: hidden;
+}
+.chat-note {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+@media(max-width:380px) {
+  .chat-compose {
+    flex-direction: column;
+  }
+}
+ 
 </style>
 </head>
 <body>
