@@ -558,6 +558,134 @@ function addNote(){
  const notes=readStore("atlasNotes");notes.unshift(text);writeStore("atlasNotes",notes);
  input.value="";renderNotes();
 }
+ // ATLAS AI CONNECTION
+const ATLAS_WORKER_URL = "https://atlas-ai.charliesinclair09.workers.dev/";
+const ATLAS_TURNSTILE_SITE_KEY = "0x4AAAAAAG5veK5snUmTmcYD";
+
+let atlasTurnstileWidget = null;
+let atlasTurnstileToken = "";
+let atlasTurnstileStarted = false;
+let atlasChatHistory = [];
+
+function setChatStatus(message) {
+  const status = document.getElementById("chatStatus");
+  if (status) status.textContent = message;
+}
+
+function renderTurnstile() {
+  const holder = document.getElementById("atlasTurnstile");
+
+  if (!holder || atlasTurnstileStarted) return;
+
+  if (!window.turnstile) {
+    setTimeout(renderTurnstile, 500);
+    return;
+  }
+
+  atlasTurnstileStarted = true;
+
+  atlasTurnstileWidget = window.turnstile.render(holder, {
+    sitekey: ATLAS_TURNSTILE_SITE_KEY,
+    theme: "dark",
+
+    callback: function(token) {
+      atlasTurnstileToken = token;
+      document.getElementById("chatSend").disabled = false;
+      setChatStatus("● SECURITY CHECK COMPLETE");
+    },
+
+    "expired-callback": function() {
+      atlasTurnstileToken = "";
+      document.getElementById("chatSend").disabled = true;
+      setChatStatus("○ SECURITY CHECK EXPIRED — VERIFY AGAIN");
+    },
+
+    "error-callback": function() {
+      atlasTurnstileToken = "";
+      document.getElementById("chatSend").disabled = true;
+      setChatStatus("○ SECURITY CHECK UNAVAILABLE");
+    }
+  });
+}
+
+function addChatMessage(role, message) {
+  const messages = document.getElementById("chatMessages");
+  const bubble = document.createElement("div");
+  bubble.className = "chat-message " + role;
+
+  const label = document.createElement("span");
+  label.className = "chat-label";
+  label.textContent = role === "user" ? "YOU" : "ATLAS";
+
+  const content = document.createElement("div");
+  content.textContent = message;
+
+  bubble.appendChild(label);
+  bubble.appendChild(content);
+  messages.appendChild(bubble);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+document.getElementById("chatForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("chatInput");
+  const send = document.getElementById("chatSend");
+  const message = input.value.trim();
+
+  if (!message || !atlasTurnstileToken) return;
+
+  addChatMessage("user", message);
+  atlasChatHistory.push({ role: "user", content: message });
+
+  input.value = "";
+  input.disabled = true;
+  send.disabled = true;
+  setChatStatus("◌ ATLAS IS THINKING...");
+
+  try {
+    const response = await fetch(ATLAS_WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: atlasChatHistory.slice(-10),
+        turnstileToken: atlasTurnstileToken
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "The AI service could not respond.");
+    }
+
+    if (!data.reply) {
+      throw new Error("ATLAS received an empty response.");
+    }
+
+    addChatMessage("atlas", data.reply);
+    atlasChatHistory.push({ role: "assistant", content: data.reply });
+    atlasChatHistory = atlasChatHistory.slice(-10);
+
+    setChatStatus("● ATLAS ONLINE");
+
+  } catch (error) {
+    addChatMessage("atlas", "I'm sorry, I couldn't connect just now. Please try again.");
+    setChatStatus("○ CONNECTION ERROR");
+    console.error("ATLAS:", error);
+
+  } finally {
+    input.disabled = false;
+    atlasTurnstileToken = "";
+
+    if (window.turnstile && atlasTurnstileWidget !== null) {
+      window.turnstile.reset(atlasTurnstileWidget);
+    }
+
+    send.disabled = true;
+    input.focus();
+  }
+});
 renderTasks();renderNotes();
 </script>
 </body>
