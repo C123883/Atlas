@@ -3,372 +3,459 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#050914">
 <title>ATLAS | Personal Intelligence</title>
-
 <style>
-:root {
-  --bg:#050914;
-  --panel:rgba(12,25,43,.68);
-  --cyan:#65eaff;
-  --blue:#238dff;
-  --violet:#9b7cff;
-  --muted:#8296ad;
-  --line:rgba(101,234,255,.2);
+:root{
+ --bg:#050914;--panel:rgba(12,25,44,.82);
+ --cyan:#6cecff;--blue:#268dff;--violet:#a18aff;
+ --muted:#91a5ba;--line:rgba(108,236,255,.19);
+ --white:#edfaff;--green:#66f5c2;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  color:#e9f8ff;
-  background:
-    radial-gradient(ellipse at 50% 25%,rgba(22,95,145,.2),transparent 42%),
-    radial-gradient(ellipse at 90% 90%,rgba(91,49,160,.13),transparent 38%),
-    var(--bg);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  overflow-x:hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% 20%,rgba(25,104,160,.22),transparent 48%),
+ radial-gradient(ellipse at 90% 90%,rgba(103,65,180,.13),transparent 40%),
+ var(--bg);color:var(--white);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;overflow-x:hidden
 }
-body:before {
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  opacity:.16;
-  background-image:linear-gradient(rgba(90,190,255,.09) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(90,190,255,.09) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:linear-gradient(to bottom,black,transparent 85%);
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
+ background-image:linear-gradient(rgba(108,236,255,.09) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(108,236,255,.09) 1px,transparent 1px);
+ background-size:38px 38px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%)
 }
-header {
-  position:relative;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:23px 6%;
-  border-bottom:1px solid var(--line);
-  background:rgba(3,9,19,.55);
+header{
+ position:sticky;top:0;z-index:10;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 22px;background:rgba(4,10,21,.91);
+ backdrop-filter:blur(18px);border-bottom:1px solid var(--line)
 }
-.brand {letter-spacing:8px;font-size:21px;font-weight:300;color:white}
-.brand span {color:var(--cyan)}
-.status {
-  color:var(--cyan);
-  font-size:10px;
-  letter-spacing:2px;
+.logo{font-size:22px;font-weight:300;letter-spacing:7px}
+.logo span{color:var(--cyan)}
+.online{font-size:9px;letter-spacing:2px;color:var(--green)}
+.online:before{content:"●";margin-right:7px;text-shadow:0 0 10px var(--green)}
+main{max-width:1050px;margin:auto;padding:25px 17px 110px}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro{text-align:center;margin:13px 0 20px}
+.eyebrow{font-size:9px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(25px,6vw,39px);font-weight:200;letter-spacing:4px;margin:12px 0 7px}
+.sub{font-size:12px;color:var(--muted);letter-spacing:1px}
+.core-area{display:flex;justify-content:center;margin:24px 0}
+.core{
+ width:145px;height:145px;border-radius:50%;display:grid;place-items:center;
+ position:relative;background:radial-gradient(circle,rgba(83,218,255,.2),rgba(17,65,105,.08) 60%,transparent 72%);
+ border:1px solid rgba(108,236,255,.4);
+ box-shadow:0 0 35px rgba(35,165,255,.2),inset 0 0 30px rgba(75,205,255,.15);
+ animation:pulse 5s ease-in-out infinite
 }
-.status:before {
-  content:"";
-  display:inline-block;
-  width:7px;height:7px;border-radius:50%;
-  background:#5dffce;
-  box-shadow:0 0 10px #5dffce;
-  margin-right:9px;
+.core:before,.core:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(108,236,255,.4)}
+.core:before{inset:-9px;border-top-color:var(--cyan);animation:spin 15s linear infinite}
+.core:after{inset:9px;border-bottom-color:var(--violet);animation:spin 10s linear infinite reverse}
+.core strong{font-size:25px;font-weight:300;letter-spacing:5px}
+.core small{display:block;font-size:7px;color:var(--cyan);letter-spacing:2px;text-align:center;margin-top:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 55px rgba(35,165,255,.3),inset 0 0 35px rgba(75,205,255,.2)}}
+.clock{text-align:center;margin:5px 0 30px}
+#time{font-size:clamp(40px,10vw,65px);font-weight:200;letter-spacing:4px;font-variant-numeric:tabular-nums}
+#date{color:var(--muted);font-size:11px;letter-spacing:2px;margin-top:7px}
+.section-title{display:flex;align-items:center;gap:12px;margin:25px 0 13px;color:var(--cyan);font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.panel{
+ min-width:0;position:relative;overflow:hidden;padding:18px;
+ border:1px solid var(--line);border-radius:12px;
+ background:linear-gradient(140deg,rgba(14,36,59,.87),rgba(7,15,29,.9));
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 35px rgba(0,0,0,.13)
 }
-main {max-width:1150px;margin:auto;padding:32px 22px 65px}
-.eyebrow {
-  color:var(--cyan);
-  letter-spacing:4px;
-  font-size:10px;
-  text-transform:uppercase;
+.panel:before{content:"";position:absolute;top:0;left:15px;right:15px;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.6}
+.panel h2{font-size:10px;letter-spacing:2px;font-weight:500;margin:0 0 14px}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.bigtemp{font-size:38px;font-weight:200}
+.weather-row{display:flex;align-items:center;gap:13px}
+.weather-icon{font-size:35px}
+.details{font-size:11px;color:var(--muted);line-height:1.9;margin-top:12px}
+button,.btn{
+ color:var(--cyan);background:rgba(49,164,210,.1);
+ border:1px solid var(--line);border-radius:7px;padding:10px 13px;
+ font-size:10px;letter-spacing:1px;cursor:pointer
 }
-.intro {text-align:center;margin:10px 0 25px}
-.intro h1 {
-  font-weight:200;
-  font-size:clamp(28px,6vw,47px);
-  letter-spacing:5px;
-  margin:12px 0 7px;
+button:active{transform:scale(.98)}
+.action{margin-top:12px}
+.news-list{list-style:none;margin:0;padding:0}
+.news-list li{padding:11px 0;border-bottom:1px solid rgba(108,236,255,.1)}
+.news-list li:last-child{border:0}
+.news-list a{font-size:12px;color:#e2f5ff;text-decoration:none;line-height:1.5}
+.news-list a:hover{color:var(--cyan)}
+.news-list small{display:block;font-size:9px;color:var(--muted);margin-top:5px}
+.searchbox{display:flex;gap:7px;margin-top:12px}
+input,textarea{
+ width:100%;min-width:0;color:white;background:rgba(0,0,0,.25);
+ border:1px solid var(--line);border-radius:7px;padding:12px;
+ font:13px inherit;outline:none
 }
-.intro p {color:var(--muted);font-size:13px;letter-spacing:1px}
-.core-wrap {display:flex;justify-content:center;margin:24px 0 30px}
-.core {
-  width:166px;height:166px;border-radius:50%;
-  display:grid;place-items:center;position:relative;
-  background:radial-gradient(circle,rgba(77,218,255,.17),rgba(18,74,118,.07) 55%,transparent 70%);
-  border:1px solid rgba(101,234,255,.35);
-  box-shadow:0 0 35px rgba(35,170,255,.13),inset 0 0 30px rgba(75,205,255,.12);
-  animation:breathe 5s ease-in-out infinite;
+textarea{resize:vertical;min-height:105px}
+input:focus,textarea:focus{border-color:var(--cyan)}
+.searchbox button{white-space:nowrap}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:20;
+ display:flex;justify-content:space-around;gap:2px;
+ padding:10px 4px max(12px,env(safe-area-inset-bottom));
+ background:rgba(4,10,21,.96);backdrop-filter:blur(18px);
+ border-top:1px solid var(--line)
 }
-.core:before,.core:after {
-  content:"";position:absolute;border-radius:50%;
-  border:1px solid rgba(101,234,255,.32);
+nav button{
+ flex:1;background:transparent;border:0;color:#8096ac;
+ padding:8px 2px;font-size:9px;letter-spacing:.5px;border-radius:8px
 }
-.core:before {inset:-10px;border-top-color:var(--cyan);animation:spin 14s linear infinite}
-.core:after {inset:9px;border-bottom-color:var(--violet);animation:spin 9s linear infinite reverse}
-.core-inner {text-align:center;z-index:1}
-.core-inner strong {display:block;font-size:27px;letter-spacing:5px;font-weight:300}
-.core-inner small {font-size:8px;color:var(--cyan);letter-spacing:3px}
-@keyframes spin {to{transform:rotate(360deg)}}
-@keyframes breathe {50%{box-shadow:0 0 55px rgba(35,170,255,.25),inset 0 0 35px rgba(75,205,255,.2)}}
-.clock-area {text-align:center;margin:0 0 35px}
-#clock {font-size:clamp(39px,9vw,65px);font-weight:200;letter-spacing:4px;font-variant-numeric:tabular-nums}
-#date {margin-top:5px;color:var(--muted);font-size:13px;letter-spacing:2px}
-.section-label {
-  display:flex;align-items:center;gap:12px;
-  color:var(--cyan);font-size:10px;letter-spacing:3px;
-  margin:28px 0 13px;text-transform:uppercase;
+nav button span{display:block;font-size:18px;margin-bottom:4px}
+nav button.active{color:var(--cyan);background:rgba(80,210,255,.08)}
+.item{
+ display:flex;align-items:center;gap:10px;padding:12px 0;
+ border-bottom:1px solid rgba(108,236,255,.1);font-size:12px
 }
-.section-label:after {content:"";height:1px;background:var(--line);flex:1}
-.grid {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;
-}
-.panel {
-  min-width:0;
-  border:1px solid var(--line);
-  background:linear-gradient(135deg,rgba(14,35,57,.8),rgba(8,16,31,.76));
-  border-radius:13px;
-  padding:20px;
-  box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 35px rgba(0,0,0,.12);
-  position:relative;overflow:hidden;
-}
-.panel:before {
-  content:"";position:absolute;top:0;left:18px;right:18px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--cyan),transparent);opacity:.55;
-}
-.panel h2 {font-size:12px;letter-spacing:2px;font-weight:500;margin:0 0 16px}
-.panel p {color:var(--muted);font-size:13px;line-height:1.6}
-.weather-main {display:flex;align-items:center;gap:17px}
-.weather-icon {font-size:42px;filter:drop-shadow(0 0 12px rgba(101,234,255,.35))}
-.temperature {font-size:38px;font-weight:200}
-.weather-details {color:var(--muted);font-size:12px;line-height:1.8;margin-top:12px}
-.small-button {
-  background:rgba(50,164,210,.1);color:var(--cyan);
-  border:1px solid var(--line);border-radius:20px;
-  padding:8px 13px;font-size:10px;letter-spacing:1px;
-  margin-top:13px;cursor:pointer;
-}
-.news-list {list-style:none;padding:0;margin:0}
-.news-list li {padding:11px 0;border-bottom:1px solid rgba(101,234,255,.1)}
-.news-list li:last-child {border:0}
-.news-list a {color:#dceefa;text-decoration:none;font-size:13px;line-height:1.5}
-.news-list a:hover {color:var(--cyan)}
-.news-list small {display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.search-form {display:flex;gap:8px;margin-top:15px}
-.search-form input {
-  min-width:0;flex:1;background:rgba(0,0,0,.25);
-  border:1px solid var(--line);border-radius:7px;
-  color:white;padding:12px;font-size:13px;outline:none;
-}
-.search-form input:focus {border-color:var(--cyan)}
-.search-form button {
-  background:rgba(55,171,220,.16);border:1px solid var(--line);
-  border-radius:7px;color:var(--cyan);padding:0 14px;cursor:pointer;
-}
-.quick-links {display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-.quick-links a {
-  color:var(--cyan);font-size:11px;text-decoration:none;
-  border:1px solid var(--line);border-radius:20px;padding:8px 12px;
-}
-footer {text-align:center;padding:22px;color:#526a82;font-size:9px;letter-spacing:3px}
-#message {color:var(--muted);font-size:11px;line-height:1.5}
-@media(max-width:650px) {
-  header {padding:19px 20px}
-  main {padding:25px 16px 45px}
-  .grid {grid-template-columns:1fr}
-  .panel {padding:18px}
-  .core {width:145px;height:145px}
-  .intro h1 {letter-spacing:3px}
+.item:last-child{border:0}
+.item .remove{margin-left:auto;padding:6px 9px;color:#ff9dba}
+.item label{flex:1;overflow-wrap:anywhere}
+.item input[type=checkbox]{width:17px;height:17px;accent-color:#54dfff}
+.done{text-decoration:line-through;color:#75889b}
+.stack{display:grid;gap:12px}
+.full{grid-column:1/-1}
+.tag{font-size:9px;color:var(--cyan);letter-spacing:2px}
+footer{text-align:center;color:#526a82;font-size:8px;letter-spacing:3px;padding:25px 5px}
+@media(max-width:620px){
+ .grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ main{padding:20px 14px 105px}
+ .panel{padding:17px}
 }
 </style>
 </head>
-
 <body>
 <header>
-  <div class="brand">AT<span>L</span>AS</div>
-  <div class="status">SYSTEM ONLINE</div>
+ <div class="logo">AT<span>L</span>AS</div>
+ <div class="online">SYSTEM ONLINE</div>
 </header>
 
 <main>
-  <section class="intro">
-    <div class="eyebrow">Personal intelligence interface</div>
-    <h1>GOOD TO HAVE YOU BACK</h1>
-    <p>Your world. Your information. One interface.</p>
-  </section>
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="intro">
+  <div class="eyebrow">Personal intelligence interface</div>
+  <h1>ATLAS</h1>
+  <div class="sub">Your world. Your information. One interface.</div>
+ </div>
+ <div class="core-area"><div class="core"><div>
+  <strong>ATLAS</strong><small>INTELLIGENCE CORE</small>
+ </div></div></div>
+ <div class="clock">
+  <div id="time">00:00:00</div>
+  <div id="date">LOADING DATE</div>
+ </div>
 
-  <div class="core-wrap">
-    <div class="core">
-      <div class="core-inner">
-        <strong>ATLAS</strong>
-        <small>INTELLIGENCE CORE</small>
-      </div>
-    </div>
+ <div class="section-title">Live environment</div>
+ <div class="grid">
+  <article class="panel">
+   <h2>◈ WEATHER CONDITIONS</h2>
+   <div class="weather-row">
+    <div class="weather-icon" id="weatherIcon">🌐</div>
+    <div><div class="bigtemp" id="temperature">--°</div><div class="tag" id="weatherDescription">AWAITING DATA</div></div>
+   </div>
+   <div class="details" id="weatherDetails">Weather information has not yet been loaded.</div>
+   <button class="action" onclick="getWeather()">LOAD LOCAL WEATHER</button>
+  </article>
+  <article class="panel">
+   <h2>◈ SYSTEM STATUS</h2>
+   <div class="details">
+    Interface <span style="color:var(--green)">● Operational</span><br>
+    Local clock <span style="color:var(--green)">● Active</span><br>
+    Weather <span id="weatherStatus">○ Awaiting data</span><br>
+    News <span id="newsStatus">○ Awaiting data</span><br>
+    Memory <span style="color:var(--green)">● Local storage</span>
+   </div>
+   <p class="muted" id="welcomeMessage">Welcome back. Your ATLAS console is ready.</p>
+  </article>
+ </div>
+
+ <div class="section-title">Intelligence briefing</div>
+ <article class="panel">
+  <h2>◈ LATEST HEADLINES</h2>
+  <ul class="news-list" id="homeNews"><li class="muted">Loading headlines...</li></ul>
+  <button class="action" onclick="loadNews()">REFRESH NEWS</button>
+ </article>
+
+ <div class="section-title">Quick access</div>
+ <div class="grid">
+  <article class="panel" onclick="showPage('tasks')" style="cursor:pointer">
+   <div class="tag">PERSONAL ORGANISATION</div>
+   <h2 style="margin-top:10px">MY TASKS</h2>
+   <p class="muted" id="taskSummary">Keep your day organised.</p>
+  </article>
+  <article class="panel" onclick="showPage('memory')" style="cursor:pointer">
+   <div class="tag">PERSONAL MEMORY</div>
+   <h2 style="margin-top:10px">MY MEMORY</h2>
+   <p class="muted" id="memorySummary">Your saved notes and information.</p>
+  </article>
+ </div>
+</section>
+
+<!-- WEATHER -->
+<section class="page" id="weather">
+ <div class="intro"><div class="eyebrow">Environmental intelligence</div><h1>WEATHER</h1><div class="sub">Live conditions and forecast</div></div>
+ <article class="panel">
+  <h2>◈ CURRENT CONDITIONS</h2>
+  <div class="weather-row"><div class="weather-icon" id="weatherIcon2">🌐</div><div><div class="bigtemp" id="temperature2">--°</div><div class="tag" id="weatherDescription2">AWAITING DATA</div></div></div>
+  <div class="details" id="weatherDetails2">Allow location access to retrieve your local weather.</div>
+  <button class="action" onclick="getWeather()">UPDATE WEATHER</button>
+ </article>
+ <div class="section-title">Upcoming forecast</div>
+ <div class="panel" id="forecast"><p class="muted">Load your weather to see the forecast.</p></div>
+ <p class="muted">Weather data supplied by Open-Meteo.</p>
+</section>
+
+<!-- NEWS -->
+<section class="page" id="news">
+ <div class="intro"><div class="eyebrow">Global intelligence</div><h1>NEWS</h1><div class="sub">Headlines and developing stories</div></div>
+ <article class="panel">
+  <h2>◈ UK NEWS</h2>
+  <ul class="news-list" id="newsPage"><li class="muted">Loading headlines...</li></ul>
+  <button class="action" onclick="loadNews()">REFRESH HEADLINES</button>
+ </article>
+ <div class="section-title">News sources</div>
+ <div class="panel stack">
+  <a class="muted" href="https://www.bbc.co.uk/news" target="_blank" rel="noopener">BBC News ↗</a>
+  <a class="muted" href="https://news.sky.com/" target="_blank" rel="noopener">Sky News ↗</a>
+  <a class="muted" href="https://www.theguardian.com/uk" target="_blank" rel="noopener">The Guardian ↗</a>
+  <a class="muted" href="https://www.reuters.com/world/" target="_blank" rel="noopener">Reuters World ↗</a>
+ </div>
+</section>
+
+<!-- INFORMATION -->
+<section class="page" id="information">
+ <div class="intro"><div class="eyebrow">Knowledge and research</div><h1>INFORMATION</h1><div class="sub">Explore the world and find answers</div></div>
+ <article class="panel">
+  <h2>◈ KNOWLEDGE SEARCH</h2>
+  <p class="muted">Search for information, research, explanations and useful resources.</p>
+  <form id="searchForm" class="searchbox">
+   <input id="searchInput" placeholder="What would you like to know?" required>
+   <button type="submit">SEARCH</button>
+  </form>
+ </article>
+ <div class="section-title">Knowledge access</div>
+ <div class="grid">
+  <article class="panel"><h2>GENERAL KNOWLEDGE</h2><a class="muted" href="https://www.wikipedia.org/" target="_blank" rel="noopener">Explore Wikipedia ↗</a></article>
+  <article class="panel"><h2>SCIENCE & DISCOVERY</h2><a class="muted" href="https://www.nasa.gov/" target="_blank" rel="noopener">Explore NASA ↗</a></article>
+  <article class="panel"><h2>UK INFORMATION</h2><a class="muted" href="https://www.gov.uk/" target="_blank" rel="noopener">Government information ↗</a></article>
+  <article class="panel"><h2>WORLD KNOWLEDGE</h2><a class="muted" href="https://www.britannica.com/" target="_blank" rel="noopener">Encyclopaedia Britannica ↗</a></article>
+ </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+ <div class="intro"><div class="eyebrow">Personal organisation</div><h1>MY DAY</h1><div class="sub">Your tasks and priorities</div></div>
+ <article class="panel">
+  <h2>◈ ADD A TASK</h2>
+  <form id="taskForm" class="searchbox">
+   <input id="taskInput" placeholder="Enter a task or reminder..." required>
+   <button type="submit">ADD</button>
+  </form>
+  <p class="muted">Tasks are saved on this device in this browser.</p>
+ </article>
+ <div class="section-title">Your task list</div>
+ <article class="panel"><div id="taskList" class="stack"><p class="muted">No tasks yet.</p></div></article>
+</section>
+
+<!-- MEMORY -->
+<section class="page" id="memory">
+ <div class="intro"><div class="eyebrow">Personal knowledge</div><h1>MEMORY</h1><div class="sub">Information you choose to save</div></div>
+ <article class="panel">
+  <h2>◈ SAVE A NOTE</h2>
+  <textarea id="noteInput" placeholder="Add a preference, useful detail, idea or note..."></textarea>
+  <button class="action" onclick="addNote()">SAVE TO MEMORY</button>
+  <p class="muted">Your notes are stored locally in this browser, not sent to an AI service.</p>
+ </article>
+ <div class="section-title">Saved information</div>
+ <article class="panel"><div id="noteList" class="stack"><p class="muted">Your memory is empty.</p></div></article>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+ <div class="intro"><div class="eyebrow">Interface configuration</div><h1>SETTINGS</h1><div class="sub">ATLAS system information</div></div>
+ <article class="panel">
+  <h2>◈ SYSTEM DETAILS</h2>
+  <div class="details">
+   System name: ATLAS<br>
+   Interface version: 1.0<br>
+   Display: Holographic console<br>
+   Platform: Web application<br>
+   Local time: iPhone device clock<br>
+   Memory: Browser local storage
   </div>
+ </article>
+ <div class="section-title">Privacy information</div>
+ <article class="panel">
+  <h2>◈ YOUR INFORMATION</h2>
+  <p class="muted">Your saved tasks and notes stay in this browser's local storage. They are not encrypted and may be lost if you clear website data or change devices. Do not store passwords, banking details or other sensitive information here.</p>
+ </article>
+ <div class="section-title">Future development</div>
+ <article class="panel">
+  <h2>◈ INTELLIGENCE EXPANSION</h2>
+  <p class="muted">Future stages can connect an AI model, richer personal memory, calendar services and more advanced assistance. These connections are not active in this version.</p>
+ </article>
+</section>
 
-  <section class="clock-area">
-    <div id="clock">00:00:00</div>
-    <div id="date">Loading date...</div>
-  </section>
-
-  <div class="section-label">Live environment</div>
-  <section class="grid">
-    <article class="panel">
-      <h2>◈ WEATHER CONDITIONS</h2>
-      <div class="weather-main">
-        <div class="weather-icon" id="weatherIcon">◌</div>
-        <div>
-          <div class="temperature" id="temperature">--°</div>
-          <div id="weatherDescription" class="eyebrow">AWAITING DATA</div>
-        </div>
-      </div>
-      <div class="weather-details" id="weatherDetails">
-        Location data has not yet been retrieved.
-      </div>
-      <button class="small-button" id="weatherButton">LOAD LOCAL WEATHER</button>
-    </article>
-
-    <article class="panel">
-      <h2>◈ SYSTEM INFORMATION</h2>
-      <p>ATLAS interface status</p>
-      <div class="weather-details">
-        Interface <span style="color:#5dffce">● Operational</span><br>
-        Local clock <span style="color:#5dffce">● Active</span><br>
-        Weather feed <span id="weatherStatus">○ Awaiting location</span><br>
-        News feed <span id="newsStatus">○ Connecting</span>
-      </div>
-      <p id="message">Welcome. Your console is ready.</p>
-    </article>
-  </section>
-
-  <div class="section-label">Intelligence briefing</div>
-  <section class="panel">
-    <h2>◈ LATEST NEWS</h2>
-    <p>Current headlines and developing stories.</p>
-    <ul class="news-list" id="newsList">
-      <li><a href="https://www.bbc.co.uk/news" target="_blank" rel="noopener">Open BBC News</a><small>Opening news service...</small></li>
-    </ul>
-    <button class="small-button" id="newsButton">REFRESH HEADLINES</button>
-  </section>
-
-  <div class="section-label">Information access</div>
-  <section class="panel">
-    <h2>◈ KNOWLEDGE SEARCH</h2>
-    <p>Search the web for information, research and answers.</p>
-    <form class="search-form" id="searchForm">
-      <input id="searchInput" type="search" placeholder="What would you like to find?" required>
-      <button type="submit">SEARCH</button>
-    </form>
-    <div class="quick-links">
-      <a href="https://www.bbc.co.uk/weather" target="_blank" rel="noopener">Weather</a>
-      <a href="https://www.bbc.co.uk/news" target="_blank" rel="noopener">BBC News</a>
-      <a href="https://www.gov.uk/" target="_blank" rel="noopener">UK Government</a>
-      <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Knowledge</a>
-    </div>
-  </section>
+<footer>ATLAS · PERSONAL INTELLIGENCE SYSTEM · VERSION 1.0</footer>
 </main>
 
-<footer>ATLAS PERSONAL INTELLIGENCE SYSTEM · VERSION 1.0</footer>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>HOME</button>
+ <button data-page="weather" onclick="showPage('weather')"><span>◉</span>WEATHER</button>
+ <button data-page="news" onclick="showPage('news')"><span>▤</span>NEWS</button>
+ <button data-page="information" onclick="showPage('information')"><span>⌕</span>INFO</button>
+ <button data-page="tasks" onclick="showPage('tasks')"><span>◇</span>TASKS</button>
+ <button data-page="memory" onclick="showPage('memory')"><span>◈</span>MEMORY</button>
+ <button data-page="settings" onclick="showPage('settings')"><span>⚙</span>SETTINGS</button>
+</nav>
 
 <script>
-function updateClock() {
-  const now = new Date();
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString("en-GB", {hour12:false});
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("en-GB", {
-      weekday:"long",day:"numeric",month:"long",year:"numeric"
-    }).toUpperCase();
+function showPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(name).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(name==="news")loadNews();
+ if(name==="tasks")renderTasks();
+ if(name==="memory")renderNotes();
 }
-updateClock();
-setInterval(updateClock,1000);
+function updateClock(){
+ const d=new Date();
+ document.getElementById("time").textContent=d.toLocaleTimeString("en-GB",{hour12:false});
+ document.getElementById("date").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();
+}
+updateClock();setInterval(updateClock,1000);
 
-const weatherCodes = {
-  0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],
-  3:["Overcast","☁️"],45:["Fog","🌫️"],48:["Depositing rime fog","🌫️"],
-  51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],55:["Heavy drizzle","🌧️"],
-  61:["Light rain","🌧️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],
-  71:["Light snow","🌨️"],73:["Snow","❄️"],75:["Heavy snow","❄️"],
-  80:["Rain showers","🌦️"],81:["Showers","🌧️"],82:["Heavy showers","⛈️"],
-  95:["Thunderstorm","⛈️"],96:["Thunderstorm and hail","⛈️"],
-  99:["Heavy thunderstorm","⛈️"]
+const codes={
+ 0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],
+ 45:["Fog","🌫️"],48:["Fog","🌫️"],51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],
+ 55:["Heavy drizzle","🌧️"],61:["Light rain","🌧️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],
+ 71:["Light snow","🌨️"],73:["Snow","❄️"],75:["Heavy snow","❄️"],80:["Rain showers","🌦️"],
+ 81:["Showers","🌧️"],82:["Heavy showers","⛈️"],95:["Thunderstorm","⛈️"],
+ 96:["Thunderstorm","⛈️"],99:["Heavy thunderstorm","⛈️"]
 };
-
-async function loadWeather(lat,lon,label) {
-  const details = document.getElementById("weatherDetails");
-  details.textContent = "Retrieving live weather data...";
-  try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto`;
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Weather service unavailable");
-    const data = await response.json();
-    const current = data.current;
-    const condition = weatherCodes[current.weather_code] || ["Current conditions","🌡️"];
-    document.getElementById("temperature").textContent = Math.round(current.temperature_2m)+"°";
-    document.getElementById("weatherIcon").textContent = condition[1];
-    document.getElementById("weatherDescription").textContent = condition[0].toUpperCase();
-    details.innerHTML =
-      `${label}<br>Feels like ${Math.round(current.apparent_temperature)}°C<br>`+
-      `Humidity ${current.relative_humidity_2m}%<br>`+
-      `Wind ${Math.round(current.wind_speed_10m)} km/h`;
-    document.getElementById("weatherStatus").textContent = "● Live data";
-    document.getElementById("weatherStatus").style.color = "#5dffce";
-  } catch(error) {
-    details.textContent = "Weather data could not be loaded. Please try again.";
-    document.getElementById("weatherStatus").textContent = "○ Unavailable";
-  }
+async function getWeather(){
+ const details=document.getElementById("weatherDetails");
+ details.textContent="Requesting your location...";
+ if(!navigator.geolocation){details.textContent="Location is not supported by this browser.";return;}
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  try{
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=5`;
+   const r=await fetch(url);if(!r.ok)throw Error();
+   const data=await r.json(),c=data.current;
+   const condition=codes[c.weather_code]||["Current conditions","🌡️"];
+   ["temperature","temperature2"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=Math.round(c.temperature_2m)+"°";});
+   ["weatherIcon","weatherIcon2"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=condition[1];});
+   ["weatherDescription","weatherDescription2"].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=condition[0].toUpperCase();});
+   const text=`Your current location<br>Feels like ${Math.round(c.apparent_temperature)}°C<br>Humidity ${c.relative_humidity_2m}%<br>Wind ${Math.round(c.wind_speed_10m)} km/h`;
+   document.getElementById("weatherDetails").innerHTML=text;
+   document.getElementById("weatherDetails2").innerHTML=text;
+   document.getElementById("weatherStatus").textContent="● Live data";
+   document.getElementById("weatherStatus").style.color="var(--green)";
+   document.getElementById("forecast").innerHTML="";
+   data.daily.time.forEach((day,i)=>{
+    const row=document.createElement("div");row.className="item";
+    const cond=codes[data.daily.weather_code[i]]||["Conditions","🌡️"];
+    row.innerHTML=`<span>${new Date(day+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric"})}</span><span>${cond[1]} ${cond[0]}</span><span style="margin-left:auto">${Math.round(data.daily.temperature_2m_max[i])}° / ${Math.round(data.daily.temperature_2m_min[i])}°</span>`;
+    document.getElementById("forecast").appendChild(row);
+   });
+  }catch(e){details.textContent="Weather service unavailable. Please try again.";}
+ },()=>{details.textContent="Location permission was not granted. Check Safari's location settings and try again.";},{timeout:15000,maximumAge:600000});
 }
 
-function requestWeather() {
-  if (!navigator.geolocation) {
-    document.getElementById("weatherDetails").textContent =
-      "Location is not supported by this browser.";
-    return;
-  }
-  document.getElementById("weatherDetails").textContent =
-    "Please allow location access if your iPhone asks.";
-  navigator.geolocation.getCurrentPosition(
-    position => loadWeather(
-      position.coords.latitude,position.coords.longitude,"Your current location"
-    ),
-    () => {
-      document.getElementById("weatherDetails").textContent =
-        "Location permission was not granted. Tap again or check Safari settings.";
-    },
-    {enableHighAccuracy:false,timeout:12000,maximumAge:600000}
-  );
+async function loadNews(){
+ const targets=["homeNews","newsPage"];
+ targets.forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<li class="muted">Retrieving headlines...</li>';});
+ try{
+  const feed=encodeURIComponent("https://feeds.bbci.co.uk/news/uk/rss.xml");
+  const r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+feed);
+  if(!r.ok)throw Error();
+  const data=await r.json();if(!data.items?.length)throw Error();
+  targets.forEach(id=>{
+   const list=document.getElementById(id);if(!list)return;
+   list.innerHTML="";
+   data.items.slice(0,id==="homeNews"?4:10).forEach(item=>{
+    const li=document.createElement("li"),a=document.createElement("a"),small=document.createElement("small");
+    a.href=item.link;a.target="_blank";a.rel="noopener";a.textContent=item.title;
+    small.textContent="BBC News · UK";
+    li.append(a,small);list.appendChild(li);
+   });
+  });
+  document.getElementById("newsStatus").textContent="● Headlines loaded";
+  document.getElementById("newsStatus").style.color="var(--green)";
+ }catch(e){
+  targets.forEach(id=>{
+   const list=document.getElementById(id);if(!list)return;
+   list.innerHTML='<li><a href="https://www.bbc.co.uk/news" target="_blank" rel="noopener">Open BBC News for the latest headlines ↗</a><small>Live news feed is temporarily unavailable.</small></li>';
+  });
+  document.getElementById("newsStatus").textContent="○ Feed unavailable";
+ }
 }
-document.getElementById("weatherButton").addEventListener("click",requestWeather);
-
-async function loadNews() {
-  const list = document.getElementById("newsList");
-  const status = document.getElementById("newsStatus");
-  list.innerHTML = "<li><small>Retrieving headlines...</small></li>";
-  status.textContent = "○ Connecting";
-  try {
-    const feed = encodeURIComponent("https://feeds.bbci.co.uk/news/uk/rss.xml");
-    const response = await fetch("https://api.rss2json.com/v1/api.json?rss_url="+feed);
-    if (!response.ok) throw new Error("News service unavailable");
-    const data = await response.json();
-    if (!data.items || !data.items.length) throw new Error("No headlines returned");
-    list.innerHTML = "";
-    data.items.slice(0,6).forEach(item => {
-      const li = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = item.link;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = item.title;
-      const small = document.createElement("small");
-      small.textContent = "BBC News · UK";
-      li.append(link,small);
-      list.appendChild(li);
-    });
-    status.textContent = "● Headlines loaded";
-    status.style.color = "#5dffce";
-  } catch(error) {
-    list.innerHTML =
-      '<li><a href="https://www.bbc.co.uk/news" target="_blank" rel="noopener">Open BBC News for the latest headlines</a><small>Live feed could not be reached right now.</small></li>';
-    status.textContent = "○ Feed unavailable";
-  }
-}
-document.getElementById("newsButton").addEventListener("click",loadNews);
 loadNews();
 
-document.getElementById("searchForm").addEventListener("submit",function(event) {
-  event.preventDefault();
-  const query = document.getElementById("searchInput").value.trim();
-  if (query) {
-    window.open("https://www.google.com/search?q="+encodeURIComponent(query),"_blank","noopener");
-  }
+document.getElementById("searchForm").addEventListener("submit",e=>{
+ e.preventDefault();const q=document.getElementById("searchInput").value.trim();
+ if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank");
 });
+
+function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}}
+function writeStore(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function renderTasks(){
+ const list=document.getElementById("taskList"),tasks=readStore("atlasTasks");
+ list.innerHTML="";
+ if(!tasks.length){list.innerHTML='<p class="muted">No tasks yet. Add your first task above.</p>';}
+ tasks.forEach((task,i)=>{
+  const row=document.createElement("div");row.className="item";
+  const check=document.createElement("input");check.type="checkbox";check.checked=task.done;
+  check.addEventListener("change",()=>{tasks[i].done=check.checked;writeStore("atlasTasks",tasks);renderTasks();});
+  const label=document.createElement("label");label.textContent=task.text;if(task.done)label.className="done";
+  const remove=document.createElement("button");remove.className="remove";remove.textContent="×";
+  remove.addEventListener("click",()=>{tasks.splice(i,1);writeStore("atlasTasks",tasks);renderTasks();});
+  row.append(check,label,remove);list.appendChild(row);
+ });
+ const remaining=tasks.filter(t=>!t.done).length;
+ document.getElementById("taskSummary").textContent=tasks.length?remaining+" tasks remaining":"Keep your day organised.";
+}
+document.getElementById("taskForm").addEventListener("submit",e=>{
+ e.preventDefault();const input=document.getElementById("taskInput"),text=input.value.trim();if(!text)return;
+ const tasks=readStore("atlasTasks");tasks.push({text,done:false});
+ writeStore("atlasTasks",tasks);input.value="";renderTasks();
+});
+function renderNotes(){
+ const list=document.getElementById("noteList"),notes=readStore("atlasNotes");
+ list.innerHTML="";
+ if(!notes.length)list.innerHTML='<p class="muted">Your memory is empty. Add a note above.</p>';
+ notes.forEach((note,i)=>{
+  const row=document.createElement("div");row.className="item";
+  const label=document.createElement("label");label.textContent=note;
+  const remove=document.createElement("button");remove.className="remove";remove.textContent="×";
+  remove.addEventListener("click",()=>{notes.splice(i,1);writeStore("atlasNotes",notes);renderNotes();});
+  row.append(label,remove);list.appendChild(row);
+ });
+ document.getElementById("memorySummary").textContent=notes.length?notes.length+" saved notes":"Your saved notes and information.";
+}
+function addNote(){
+ const input=document.getElementById("noteInput"),text=input.value.trim();if(!text)return;
+ const notes=readStore("atlasNotes");notes.unshift(text);writeStore("atlasNotes",notes);
+ input.value="";renderNotes();
+}
+renderTasks();renderNotes();
 </script>
 </body>
 </html>
+
